@@ -10,6 +10,8 @@
     "build:pages": "npm test && node scripts/package-pages.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "astro": "7.5.1"
   },
   "engines": {
