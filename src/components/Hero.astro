@@ -1,0 +1,64 @@
+---
+import TimeDial from './TimeDial.astro'
+import Header from './Header.astro'
+import clock from '../scripts/daylight.js?raw'
+import '../styles/daylight.css'
+import '../styles/time-dial.css'
+---
+<div class="hero">
+  <svg class="icons" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <filter id="landscape-exposure" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 1"/>
+          <feFuncG type="table" tableValues="0 1"/>
+          <feFuncB type="table" tableValues="0 1"/>
+        </feComponentTransfer>
+        <feColorMatrix type="matrix"/>
+      </filter>
+    </defs>
+  </svg>
+  <script is:inline set:html={clock}></script>
+  <picture>
+    <source media="(max-aspect-ratio: 4/5)" srcset="/assets/mobile.webp"/>
+    <img draggable="false" src="/assets/field.webp" width="1672" height="941" alt="A man in a red jacket walks along the ridge where a veil of white light opens into a spectrum across a hillside." fetchpriority="high"/>
+  </picture>
+  <Header active="index" />
+  <div class="sky-clock" role="slider" tabindex="0" aria-label="Time of day in the sky"
+       aria-valuemin="0" aria-valuemax="1439" aria-valuenow="720" aria-valuetext="12:00"
+       aria-description="Drag the sun or moon around the sky. Use arrow keys for 15 minutes, Shift and an arrow for an hour, or Space to pause and play.">
+    <div class="firmament" aria-hidden="true">
+    <span class="celestial sun" data-lenis-prevent>
+    <svg class="sun-disc" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <radialGradient id="solar" cx="42%" cy="37%" r="62%">
+          <stop stop-color="#fff"/>
+          <stop offset=".77" stop-color="#fffde4"/>
+          <stop offset=".96" stop-color="#ffe69b"/>
+          <stop offset="1" stop-color="#ffce79"/>
+        </radialGradient>
+      </defs>
+      <circle cx="32" cy="32" r="26" fill="url(#solar)"/>
+    </svg>
+    </span>
+    <span class="celestial moon" hidden data-lenis-prevent>
+    <svg class="crescent" viewBox="0 0 64 64" aria-hidden="true">
+      <path fill="#fffef2" d="M24 9 A24 24 0 1 0 55.7 35.7 A21.3 21.3 0 0 1 24 9Z"/>
+    </svg>
+    </span>
+    </div>
+    <svg class="orbit-guide" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M0,100 A50,100 0 0 1 100,100" pathLength="120" stroke-dasharray="0.32 1.68" />
+    </svg>
+    <time class="sky-readout" aria-hidden="true"></time>
+  </div>
+  <div class="hero-copy">
+    <h1 id="intro">There is <em>so much</em> <span>left to make.</span></h1>
+    <p>Great software should let everyone do more with the devices they already own.</p>
+  </div>
+  <TimeDial/>
+</div>
+<script is:inline src="/weather.js"></script>
+<script is:inline src="/hillside.js"></script>
+<script is:inline src="/swallows.js"></script>
+<script>import '../scripts/time-dial.js'</script>

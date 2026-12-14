@@ -1,0 +1,172 @@
+/* A diffused blue shadow and white highlights keep the lens visible on paper and at night. */
+.light-cursor{display:none}
+@media screen and (any-hover:hover) and (any-pointer:fine) and (forced-colors:none) {
+  /* Keep a ring across navigation and before the first mouse event. */
+  html:not(.circle-active),html:not(.circle-active) *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2213%22%20fill%3D%22none%22%20stroke%3D%22%23729cf1%22%20stroke-opacity%3D%22.68%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2212%22%20fill%3D%22none%22%20stroke%3D%22white%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.5%22%20fill%3D%22white%22%20stroke%3D%22%237c9ad6%22%2F%3E%3C%2Fsvg%3E") 16 16,auto!important}
+  html.circle-active,html.circle-active * {cursor:none!important}
+  html.circle-active input::-webkit-slider-thumb{cursor:none!important}
+  html.circle-active input::-moz-range-thumb{cursor:none!important}
+  .circle-active .light-cursor{
+    position:fixed;top:0;left:0;display:block;z-index:2147483647;
+    user-select:none;pointer-events:none;will-change:transform;
+    width:0;height:0;transform-origin:0 0;
+  }
+  .light-cursor{--hot:0;--shape:0;--mix:0;--curve:50%}
+  .light-cursor::after{
+    content:"";position:absolute;top:0;left:0;transform:translate(-50%,-50%);border-radius:6px;
+    width:calc(5px - 4px * var(--shape));height:calc(5px + 27px * var(--shape));
+    opacity:calc((1 - var(--mix)) * (1 - var(--hot)));
+    background:white;box-shadow:0 .6px 2px #163f9dbf,0 0 5px #2466ce99;
+  }
+  .light-cursor i{
+    position:absolute;inset:-24px auto auto -24px;width:48px;height:48px;border-radius:50%;
+  }
+  .light-cursor i,.light-cursor .text-glass{
+    will-change:transform,opacity;border-radius:50% / var(--curve);
+    -webkit-backdrop-filter:blur(.6px) saturate(155%);
+    backdrop-filter:blur(.6px) saturate(155%);
+  }
+  .light-cursor i{
+    --spin:0deg;opacity:calc(1 - var(--mix));
+    background:
+      radial-gradient(ellipse 24% 14% at 34% 11%,#fff9,transparent),
+      radial-gradient(circle,transparent 49%,#99d1ff1a 61%,#ffffff66 82%);
+    box-shadow:inset 0 0 0 1.3px #fffe,inset 0 -3px 7px #80d5ff80,
+      0 1px 4px #2850b580,0 3px 11px #3958ae4d;
+  }
+  .light-cursor.refracting :is(i,.text-glass){backdrop-filter:none}
+  .light-cursor.refracting :is(.globe-optics,.bar-optics){
+    position:absolute;will-change:transform,opacity;
+  }
+  .light-cursor.refracting .globe-optics{
+    inset:-40px auto auto -40px;width:80px;height:80px;
+    clip-path:inset(16px round 24px / var(--curve));opacity:calc(1 - var(--mix));
+    backdrop-filter:url("#wl-glass") saturate(118%);
+  }
+  .light-cursor.refracting .bar-optics{
+    inset:-21px auto auto -7.5px;width:15px;height:42px;
+    clip-path:inset(4px round 3.5px / var(--curve));opacity:var(--mix);
+    backdrop-filter:url("#wl-caret") saturate(118%);
+  }
+  .light-cursor :is(i,.text-glass)::before,.light-cursor :is(i,.text-glass)::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;
+  }
+  .light-cursor i::before{
+    transform:rotate(var(--spin));opacity:.82;
+    background:conic-gradient(from 16deg,#fff1,#fff 5%,#ff77ae 11%,#ff995a 17%,#ffec85 22%,#fff1 30%,#fff5 40%,#fffc 46%,#87ffe4 52%,#44bcff 61%,#9076ff 69%,#ef93fb 76%,#fff2 80%,#fff 90%,#fff1);
+    mask:radial-gradient(closest-side,transparent 64%,#0006 77%,black 89%,#0009 98%);
+  }
+  .light-cursor i::after{
+    box-shadow:inset 1px 1.3px 1.6px #fff,inset -1px -1px 1.6px #fffb;
+    background:radial-gradient(ellipse at 65% 87%,#fff9 0%,transparent 19%);
+  }
+  .light-cursor[data-over=art] i{
+    box-shadow:inset 0 0 0 1.5px white,inset 0 -3px 7px #80d5ff72,
+      0 1px 4px #13328da8,0 0 12px #cae7ff88;
+  }
+  /* Crossfade the glass only after the circle has started to narrow. */
+  .light-cursor .text-glass{
+    position:absolute;top:-17px;left:-3.5px;width:7px;height:34px;opacity:var(--mix);
+    background:linear-gradient(90deg,#fff9,#78deff42 26%,transparent 47%,#ffe39d4d 72%,#fff9);
+    box-shadow:inset 0 0 0 1px #fffe,0 0 3px #254bab99,0 1px 6px #416eca45;
+  }
+
+  .light-cursor .text-glass::before{
+    inset:1px;
+    background:linear-gradient(170deg,#fff,#78f7ffb5 12%,#2786ff33 34%,transparent 48%,#fc66b733 62%,#ffbf5ebd 87%,#fff);
+  }
+  .light-cursor .text-glass::after{
+    inset:1px 3px;border-radius:1px;background:#354fa0ad;box-shadow:1px 0 0 #ffffffd9;
+  }
+  /* Keep a solid, high-contrast action cue centred inside the optical rim. */
+  .light-cursor::before{
+    content:"";position:absolute;z-index:1;width:20px;height:20px;left:-10px;top:-10px;
+    border-radius:50%;opacity:var(--hot);transform:scale(calc(.48 + .52 * var(--hot)));
+    background:var(--icon,none) center / 15px 15px no-repeat,linear-gradient(145deg,#245deedd,#1638bcea 72%,#203fbbe9);
+    box-shadow:inset 0 1px 1px #ffffff8a,0 1px 3px #1b369959;
+  }
+  .light-cursor[data-icon=link]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222.25%22%20d%3D%22M5%2015%2015%205M5.5%205H15v9.5%22%2F%3E%3C%2Fsvg%3E")}
+  .light-cursor[data-icon=press]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.65%22%20d%3D%22M7.5%2010.8V4a1.45%201.45%200%200%201%202.9%200v4.2c.5-1.75%202.6-1.35%202.75.4.4-1.37%202.5-1.1%202.57.8.74-1.02%202.22-.45%202.18%201.12l-.26%203.02c-.32%203.24-2.14%204.42-5.7%204.42-2.12%200-3.44-.48-4.75-1.9L3%2011.46c-1.22-1.41.54-3.19%202.1-2.18l2.4%201.52Z%22%2F%3E%3C%2Fsvg%3E")}
+  .light-cursor[data-icon=slide]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22white%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222.25%22%20d%3D%22M2%2010h16M6%206%202%2010l4%204m8-8%204%204-4%204%22%2F%3E%3C%2Fsvg%3E")}
+}
+
+/* Editorial text and paragraph copy are reading surfaces. Keep the
+   interface, display lettering and controls out of drag selections. */
+:where(.sheet,.sheet *){
+  -webkit-user-select:none;user-select:none;
+}
+:where(p,p *,.article,.article *,.archive,.archive *,.journal-head h1,.journal-head h1 *,
+       .strap,.strap *,input:not([type=range],[type=checkbox],[type=radio]),textarea,
+       [contenteditable=true],[contenteditable=true] *){
+  -webkit-user-select:text;user-select:text;
+}
+:where(header,footer,nav,.skip,.time-dial,button,[role=button],summary,label,.field-count,
+       .line,.reading-entry,.journal-tools,.edition-links,.sr,.plate,.inset,figure img),
+:where(header,footer,nav,.time-dial,button,[role=button],summary,label,.line,.reading-entry,
+       .journal-tools,.edition-links,.sr,.plate,.inset) *{
+  -webkit-user-select:none;user-select:none;
+}
+/* A native fallback for form answers, touch selection and long passages.
+   Only clear the browser wash once the matching contour has been painted. */
+::selection{background:#bcdcff;color:#071629;text-shadow:none}
+@media screen and (forced-colors:none){
+  html.lit-selection ::selection{background:transparent;color:currentColor}
+}
+.selected-light{display:contents}
+.selected-light,.selected-light *{pointer-events:none;user-select:none;-webkit-user-select:none}
+.selected-light span{
+  position:fixed;display:block;z-index:2147483550;overflow:hidden;mix-blend-mode:multiply;
+  background:
+    radial-gradient(ellipse 90px 60px at var(--end-x) var(--end-y),#ffcdc799,transparent 94%),
+    linear-gradient(124deg,#b5dbff 1%,#abebff 22%,#c6e4ff 43%,#d3d0ff 68%,#ebcfff 93%,#ffd7de);
+}
+.selected-light span.night{
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(ellipse 90px 60px at var(--end-x) var(--end-y),#a43b66,transparent 94%),
+    linear-gradient(124deg,#1441ae,#07689b 32%,#393bba 63%,#7e3596);
+}
+.selected-light span::after,.selected-light i{position:absolute;inset:0}
+.selected-light span::after{
+  content:"";background:linear-gradient(169deg,#ffffff55 0%,transparent 40%,transparent 78%,#737bff33);
+}
+/* The same caret and optical cylinder lift out of the floating pointer
+   while the selected lines own their geometry in viewport coordinates. */
+.light-cursor.unfolded{visibility:hidden}
+.selected-light .bar-optics{
+  position:fixed;top:-21px;left:-7.5px;width:15px;height:42px;
+  z-index:2147483549;clip-path:inset(4px round 3.5px);
+  backdrop-filter:url("#wl-caret") saturate(125%);
+}
+.selected-light span.drawing,.selected-light span.held{
+  transform:none!important;mix-blend-mode:normal;
+  background:
+    linear-gradient(162deg,#ffffff54,transparent 31%,transparent 74%,#778dff12),
+    radial-gradient(ellipse 60px 38px at var(--end-x) var(--end-y),#ffd4ab5c,transparent 95%),
+    linear-gradient(102deg,#51b5ff57 0%,#60dafa59 24%,#7c9fff50 53%,#ab80ff4d 81%,#f689bb5c);
+}
+.selected-light span.night:is(.drawing,.held){
+  background:linear-gradient(102deg,#2299f375,#486cff75 45%,#9959e46e 87%,#df6d9945);
+}
+.selected-light span.drawing::after{
+  inset:auto;left:var(--end-x);top:var(--end-y);translate:-50% -50%;
+  height:var(--edge-height);width:var(--edge-width);border-radius:100px;
+  background:linear-gradient(90deg,#fbffffbe,#48d4ff7d 21%,#667bff25 45%,#ff7db481 75%,#fff9d8e0);
+  box-shadow:inset 0 0 0 .8px #fff9,0 0 5px #5f90fc69;
+}
+.selected-light .drawing::before{
+  content:"";position:absolute;z-index:2;left:var(--end-x);top:var(--end-y);translate:-50% -50%;
+  width:1px;height:max(2px,calc(var(--edge-height) - 5px));border-radius:2px;
+  background:#354fa0ad;box-shadow:1px 0 0 #ffffffdf
+}
+.selection-rim{
+  position:absolute;inset:0;width:100%;height:100%;fill:none;
+  stroke-linejoin:round;stroke-linecap:round
+}
+.selection-rim path:first-of-type{stroke:url("#selection-spectrum");stroke-opacity:.66;stroke-width:4}
+.selection-rim path:last-child{stroke:#f8ffffe8;stroke-width:2}
+.selected-light span.night .selection-rim path:first-of-type{stroke-opacity:.82}
+.selected-light span.night .selection-rim path:last-child{stroke:#f0fdff99}
+.selected-light i{transform:translateX(-105%);background:linear-gradient(108deg,transparent 21%,#5c83ff33 39%,#e6ffffa6 49%,#fffdfac2 51%,#ffc5dc55 61%,transparent 77%)}
+.selected-light .night i{opacity:.27}
+@media print,(forced-colors:active){.selected-light{display:none}::selection{background:Highlight;color:HighlightText}}

@@ -1,0 +1,11 @@
+---
+import {sections,github} from '../data/site'
+const {active,footer=false} = Astro.props
+---
+<nav id={footer? undefined : 'primary'} aria-label={footer?'Footer':'Main'}>
+  {!footer && <a class="mobile-home" href={active==='index'?'#top':'/'} aria-current={active==='index'?'page':undefined}>Home</a>}
+  {sections.filter(({slug})=>slug!=='join').map(({name,slug})=><a href={active===slug?'#top':'/'+slug} aria-current={active===slug?'page':active==='article' && slug==='journal'?'true':undefined}>{name}</a>)}
+  <a draggable="false" class="github" href={github} aria-label="White Light AI on GitHub" title="GitHub"><svg aria-hidden="true"><use href="#octo"/></svg></a>
+  {!footer && <a href="/ideas" class="idea-link" aria-current={active==='ideas'?'page':undefined}>Have an idea?</a>}
+  <a class="join-link" href={active==='join'?'#top':'/join'} aria-current={active==='join'?'page':undefined}>Join</a>
+</nav>

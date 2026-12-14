@@ -1,0 +1,31 @@
+---
+import Page from '../layouts/Page.astro'
+import Header from '../components/Header.astro'
+import JournalControls from '../components/JournalControls.astro'
+import Bookmark from '../components/Bookmark.astro'
+import {essays} from '../data/site'
+---
+<Page page="journal" title="Journal" description="Essays on computing, craft and the freedom to change the tools we live with.">
+  <div slot="opening" class="journal-head">
+    <Header active="journal"/>
+    <h1><svg viewBox="0 0 1400 225" aria-hidden="true"><text x="0" y="192" textLength="1390" lengthAdjust="spacingAndGlyphs">JOURNAL</text></svg><span class="sr">Journal</span></h1>
+    <div class="strap"><span>On living with software.</span><span class="mono">Essays from White Light AI</span></div>
+  </div>
+  <JournalControls count={essays.length}/>
+  <div class="editions" data-view="covers">
+    {essays.map((item,i)=><article class:list={['edition',item.cover]} data-essay={item.slug}>
+      <a draggable="false" class="plate" href={'/'+item.slug} aria-label={'Read '+item.title}><figure>
+        <img draggable="false" src={'/assets/'+item.cover+'.webp'} width="1536" height="1024" loading={i?'lazy':'eager'} alt={item.alt}/>
+      </figure></a>
+      <div class="edition-copy">
+        <div class="credits mono"><span>{item.category}</span><span>{item.words} words</span></div>
+        <h2><a href={'/'+item.slug}>{item.intro} <em>{item.ending}</em></a></h2>
+        <p>{item.summary}</p>
+        <div class="edition-links"><a class="line" href={'/'+item.slug}>Read essay</a><Bookmark essay={item}/></div>
+      </div>
+    </article>)}
+  </div>
+  <div class="empty-shelf" hidden><h2>Keep an essay for <em>later.</em></h2><p>Use the bookmark beside an essay to save it in this browser.</p><button type="button" class="line">Browse all essays</button></div>
+  <p class="sr" role="status" data-save-status></p>
+  <div class="bridge"><a class="line" href="/about">About White Light</a><a class="line" href="/open-source">Why open source</a></div>
+</Page>

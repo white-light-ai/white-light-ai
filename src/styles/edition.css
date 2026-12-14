@@ -1,0 +1,73 @@
+:root{
+  --gutter:clamp(1.2rem,5.5vw,8rem);
+  --space:clamp(4.3rem,8.6vw,10rem);
+  --display:clamp(3.25rem,6.45vw,8rem);
+  --cobalt:#1737bf;
+  --hairline:1px solid #1818164d;
+  --small:clamp(.8rem,.94vw,1rem);
+}
+.index .mono{font-size:var(--small)}
+.index .line{text-underline-offset:.3em}
+.index .statement{padding:var(--space) var(--side) clamp(4rem,7vw,9rem)}
+.index .statement h2{line-height:1.04;letter-spacing:-.053em;font-weight:460}
+.index .statement h2 em{letter-spacing:-.025em}
+.index .statement p{max-width:47ch;margin:clamp(1.6rem,2.6vw,3rem) auto 1.45rem;text-wrap:balance;line-height:1.55}
+.light-strip{margin-inline:var(--side);display:flex;height:clamp(22rem,42vw,55rem);gap:clamp(.2rem,.46vw,.7rem);overflow:hidden}
+.light-strip button{position:relative;flex:1;min-width:0;overflow:hidden}
+.light-strip button[aria-pressed=true]{flex-grow:2.55}
+.light-strip img{position:absolute;inset:0;max-width:none;object-fit:cover;width:100%;height:100%}
+.light-strip button:first-child img{object-position:70% 50%}
+.light-strip button:nth-child(2) img{object-position:35% 50%}
+.light-strip button:nth-child(3) img{object-position:66% 57%}
+.light-strip button:focus-visible{outline:3px solid white;outline-offset:-6px}
+.kinetic .light-strip button{transition:flex-grow .86s cubic-bezier(.2,.7,.23,1)}
+.kinetic .light-strip img{transition:transform 1.1s cubic-bezier(.2,.7,.23,1)}
+.kinetic .light-strip button:not([aria-pressed=true]) img{transform:scale(1.07)}
+.spectrum-words{display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:clamp(3.2rem,6.75vw,8.5rem) var(--gutter) var(--space);align-items:center}
+.spectrum-words p{max-width:46ch;line-height:1.55;text-wrap:pretty}
+.spectrum-words p+p{margin-top:1em}
+.spectrum-words a{margin-top:1.3rem}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:clamp(1.7rem,3.1vw,4rem)}
+.section-heading h2,.spectrum-words h2{font:400 var(--display)/.97 var(--poetry);letter-spacing:-.028em}
+.spectrum-words h2 em{font-size:1em}
+.reading-entry:hover{text-decoration:none}
+.kinetic :is(.reading-entry img,.read-arrow){transition:transform .6s cubic-bezier(.21,.77,.23,1)}
+.reading-entry:hover .read-arrow{transform:translate(3px,-3px)}
+.reading{padding:clamp(3.5rem,6.4vw,7rem) var(--gutter);background:#ede9df}
+.reading-entry{display:grid;align-items:center;grid-template-columns:7.5vw minmax(0,1fr) 17% 12% auto;gap:2.7vw;padding:1.15rem 0;border-top:var(--hairline)}
+.reading-entry:last-child{border-bottom:var(--hairline)}
+.reading-entry img{width:100%;aspect-ratio:1.6;object-fit:cover}
+.reading-entry h3{font-size:clamp(1.35rem,2.32vw,3.3rem);letter-spacing:-.04em}
+.reading-entry:hover h3{color:var(--cobalt)}
+.reading-entry:hover img{transform:rotate(-4deg) scale(1.06)}
+.read-arrow{font-size:1.6em}
+.decisions .line{margin:0 0 1rem}
+#access{color:var(--paper);background:var(--navy)}
+#access:focus{outline:none}
+#access dl div{border-color:#ffffff54}
+@media(max-width:900px){
+  .reading-entry{grid-template-columns:5rem 1fr 18% 16% auto;gap:1.25rem}
+}
+@media(max-width:720px){
+  :root{--display:clamp(3.2rem,12vw,4.8rem)}
+  .index .statement h2{font-size:6.95vw}
+  .index .statement p{max-width:34ch;text-wrap:pretty;margin-top:1.4rem}
+  .spectrum-words{display:block;padding-top:2.6rem}
+  .spectrum-words h2{margin-bottom:1.7rem}
+  .light-strip{height:clamp(18rem,80vw,26rem);margin-inline:0;gap:3px}
+  .light-strip button{min-width:42px}
+  .light-strip button[aria-pressed=true]{flex-grow:4}
+  .reading-entry{grid-template-columns:4.5rem 1fr auto;gap:1rem}
+  .reading-entry h3{font-size:1.35rem}
+  .reading-tag,.reading-count{display:none}
+  .section-heading h2{font-size:clamp(2.4rem,10vw,3.8rem)}
+  .section-heading a{font-size:.8rem;flex-shrink:0}
+  .read-arrow{font-size:1.2em}
+}
+.invitation{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;background:#dfeafb;padding:clamp(3.8rem,7vw,8rem) var(--gutter)}
+.invitation h2{font:400 var(--display)/.97 var(--poetry);letter-spacing:-.028em}
+.invitation h2 em{font-size:1em;display:block}
+.invitation p{max-width:43ch;text-wrap:pretty}
+.invitation a{margin-top:1.4rem}
+@media(max-width:720px){.invitation{grid-template-columns:1fr;gap:1.7rem}}
+@media(max-width:410px){.foot-row nav a{font-size:.75rem}.foot-row nav{gap:.25rem}}

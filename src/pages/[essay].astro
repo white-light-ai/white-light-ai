@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro'
+import Bookmark from '../components/Bookmark.astro'
+import {essays} from '../data/site'
+export function getStaticPaths(){
+  return essays.map((entry,i)=>({params:{essay:entry.slug},props:{entry,next:essays[(i+1)%essays.length]}}))
+}
+const {entry,next}=Astro.props
+const {Content}=entry
+---
+<Page page={entry.slug} title={entry.title} description={entry.description} article>
+  <article class="article">
+    <div class="lead-title">
+      <h1>{entry.intro} <em>{entry.ending}</em></h1>
+      <div class="mono"><a class="line" href="/journal">Journal</a><span>{entry.category}</span><Bookmark essay={entry}/><span class="sr" data-save-status role="status"></span></div>
+    </div>
+    <figure class:list={['lead-figure',entry.cover]}><img draggable="false" src={'/assets/'+entry.cover+'.webp'} width="1536" height="1024" fetchpriority="high" alt={entry.alt}/></figure>
+    <div class="prose"><Content/>
+    </div>
+    <div class="signoff"><svg aria-hidden="true"><use href="#light"/></svg>White Light AI</div>
+  </article>
+  <section class="more">
+    <div class="bar"><h2>Read next</h2><a class="line" href="/journal">All essays</a></div>
+    <a draggable="false" class:list={['brief',next.cover]} href={'/'+next.slug}>
+      <figure><img draggable="false" src={'/assets/'+next.cover+'.webp'} width="1536" height="1024" loading="lazy" alt={next.alt}/></figure>
+      <div><span class="mono">{next.category}</span><h3>{next.intro} <em>{next.ending}</em></h3><p>{next.description}</p></div>
+    </a>
+  </section>
+</Page>

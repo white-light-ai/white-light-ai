@@ -1,0 +1,18 @@
+---
+import Nav from './Nav.astro'
+const {active} = Astro.props
+const home = active==='index' ? '#top' : '/'
+---
+<footer>
+  <div class="horizon" aria-hidden="true"><img draggable="false" src="/assets/dusk.webp" width="1983" height="793" loading="lazy" alt=""><div class="daybreak"></div></div>
+  <div class="foot-row">
+    <a draggable="false" href={home} class="stamp"><svg aria-hidden="true"><use href="#light"/></svg><span>White Light AI</span></a>
+    <button type="button" class="motion-switch mono" aria-label="Page motion" aria-pressed="true" hidden>Motion on</button>
+    <Nav active={active} footer />
+  </div>
+  <a draggable="false" href={home} aria-label="White Light AI home" class="end-mark"><svg viewBox="0 0 1400 194" aria-hidden="true"><text x="0" y="168" textLength="1391" lengthAdjust="spacingAndGlyphs">WHITE LIGHT AI</text></svg></a>
+  <div class="foot-line mono">
+    <button type="button" class="sky-swap" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3.5 3.5l2.8 2.8m11.4 11.4 2.8 2.8M3.5 20.5l2.8-2.8M17.7 6.3l2.8-2.8"/></svg><span>Switch to daylight</span></button>
+    <a class="go-top" href="#top">Back to top ↑</a>
+  </div>
+</footer>

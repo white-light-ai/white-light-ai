@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144">
+  <defs>
+    <radialGradient id="a">
+      <stop stop-color="#b2d0ff" stop-opacity=".3"/>
+      <stop offset=".23" stop-color="#92bfff" stop-opacity=".18"/>
+      <stop offset=".42" stop-color="#6faaff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#538aff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx=".35" cy=".35" r=".72">
+      <stop stop-color="#1a3054"/>
+      <stop offset="1" stop-color="#0c1933"/>
+    </radialGradient>
+    <filter id="c" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="2.1"/>
+    </filter>
+    <path id="d" d="M66.5 56A17 17 0 1 0 88.8 74.6A15 15 0 0 1 66.5 56Z"/>
+  </defs>
+  <circle cx="72" cy="72" r="72" fill="url(#a)"/>
+  <circle cx="72" cy="72" r="16.8" fill="url(#b)"/>
+  <use href="#d" fill="#bfeaff" filter="url(#c)"/>
+  <use href="#d" fill="#fffeec"/>
+</svg>

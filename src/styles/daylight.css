@@ -1,0 +1,138 @@
+/* The photographic layer is graded once per local minute. The moving
+   filaments stay on their own surface, out of the full-screen filter. */
+.hero picture img{filter:var(--exposure,none)}
+.hero picture{--ridge:68%;isolation:isolate}
+.hero[data-time=day] picture::before,.hero:not([data-time]) picture::before{display:none}
+.hero picture::before{
+  content:"";pointer-events:none;position:absolute;inset:0;z-index:1;
+  opacity:var(--night,0);
+  background:url('/assets/starlight.svg') center top / 980px auto repeat;
+  mask-image:linear-gradient(#000 0%,#000 16%,#0006 31%,transparent 47%);
+}
+.hero picture::after{
+  z-index:2;pointer-events:none;
+  background:
+    var(--canopy,linear-gradient(180deg,rgba(0,15,42,.24),transparent 19%)),
+    linear-gradient(180deg,transparent 66%,rgba(0,9,6,.22) 77%,rgba(0,8,5,.6)),
+    linear-gradient(to top,rgb(1 7 22 / calc(.76 * var(--night,0))),transparent calc(107% - var(--ridge))),
+    radial-gradient(ellipse 64% 46% at 34% var(--ridge),rgb(255 204 134 / calc(.5 * var(--morning,0))),rgb(255 137 134 / calc(.28 * var(--morning,0))) 45%,transparent 85%),
+    radial-gradient(ellipse 78% 58% at 75% var(--ridge),rgb(255 157 54 / calc(.36 * var(--evening,0))),rgb(255 77 33 / calc(.21 * var(--evening,0))) 54%,transparent 99%);
+}
+.hero picture .caustics{opacity:calc(1 - .38 * var(--night,0))}
+@media(min-aspect-ratio:16/9){
+  .hero picture{--ridge:calc(80% - 6.75vw)}
+}
+@media(min-aspect-ratio:19/10){
+  .hero picture{--canopy:linear-gradient(180deg,#00102baf,#00102b75 8%,transparent 23%)}
+}
+@media(max-aspect-ratio:4/5){
+  .hero picture{--ridge:54.7%}
+  .hero picture::before{
+    background-size:760px auto;
+    mask-image:linear-gradient(#000 0%,#000 28%,#0004 40%,transparent 49%);
+  }
+  .hero picture::after{
+    background:
+      linear-gradient(0deg,#0005,transparent 44%),
+      linear-gradient(to top,rgb(1 7 22 / calc(.8 * var(--night,0))),transparent 48%),
+      radial-gradient(ellipse 99% 35% at 28% 55%,rgb(255 200 132 / calc(.48 * var(--morning,0))),rgb(255 141 138 / calc(.31 * var(--morning,0))) 45%,transparent),
+      radial-gradient(ellipse 115% 40% at 73% 55%,rgb(252 136 63 / calc(.37 * var(--evening,0))),rgb(243 71 36 / calc(.2 * var(--evening,0))) 54%,transparent);
+  }
+}
+/* An elliptical clock, spanning the two ends of the ridge. Clip the
+   setting disc behind the land while its counterpart clears the far edge. */
+.sky-clock{
+  position:absolute;z-index:3;pointer-events:none;user-select:none;-webkit-user-select:none;
+  left:7.5%;right:7.5%;top:max(clamp(96px,6.85vw,154px),13.7%);bottom:39.7%;
+  --disc:clamp(50px,3.4vw,70px);outline:none
+}
+.firmament{position:absolute;inset:0;pointer-events:none}
+.celestial{
+  position:absolute;left:50%;top:0;display:block;
+  translate:-50% -50%;width:var(--disc);height:var(--disc);border-radius:50%;
+  touch-action:none;cursor:grab;pointer-events:auto;-webkit-tap-highlight-color:transparent
+}
+.celestial[hidden]{display:none}
+.celestial svg{
+  width:100%;height:100%;pointer-events:none;overflow:visible;opacity:var(--transmission,1);
+  mask-image:linear-gradient(#000 calc(50% + var(--above,70px) - 2px),transparent calc(50% + var(--above,70px) + 2px))
+}
+.celestial::before,.celestial::after{
+  content:"";position:absolute;pointer-events:none;border-radius:50%;
+  opacity:calc(var(--bloom,.82) * var(--corona,1))
+}
+/* The warm inner corona has a short falloff. The outer component is
+   much fainter and spreads out as moisture gathers. Neither is masked
+   to the viewBox of the solid disc. */
+.sun::before{
+  inset:-115%;
+  background:radial-gradient(circle closest-side,#fffbea9c 19%,#fff3ba85 24%,#ffe4a246 29%,#ffda8722 38%,#ffd4890e 53%,#ffbc7304 75%,transparent 100%)
+}
+.sun::after{
+  inset:-290%;transform:scale(var(--scatter,1));
+  background:radial-gradient(circle closest-side,#ffecb73b 5%,#ffda9b22 19%,#ffc68211 37%,#ffad6a05 63%,transparent 100%)
+}
+.moon::before{
+  inset:-106%;transform:translate(-1.7%,1.7%);
+  background:radial-gradient(circle closest-side,#e4f3ff0a 9%,#ddecff4f 21%,#cce7ff2c 27%,#b8d6ff12 37%,#9abfff04 59%,transparent 95%)
+}
+.moon::after{
+  inset:-214%;transform:scale(var(--scatter,1));
+  background:radial-gradient(circle closest-side,#bfddff23 4%,#abcfff18 16%,#94bdff0c 33%,#76a6ff04 56%,transparent 100%)
+}
+.moon path{transform-origin:32px 32px;transform:rotate(var(--tilt,0deg))}
+.sun svg{transform:scaleY(calc(1 - .10 * var(--low,0)))}
+.sun .sun-disc circle{stroke:rgb(255 157 64 / var(--low,0));stroke-width:1.5}
+.kinetic .celestial svg{transition:scale .32s cubic-bezier(.16,.78,.24,1)}
+.celestial:hover svg,.sky-clock:focus-visible .celestial svg{scale:1.1}
+.sky-clock[data-dragging] .celestial{cursor:grabbing}
+.sky-clock:focus-visible .celestial{outline:1px dashed #fff;outline-offset:5px}
+.orbit-guide,.sky-readout{pointer-events:none;position:absolute;opacity:0}
+.orbit-guide{
+  inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-linecap:round;
+  filter:drop-shadow(0 1px 3px #00143180)
+}
+.orbit-guide path{stroke-width:1.5;vector-effect:non-scaling-stroke}
+.sky-readout{
+  bottom:7%;left:50%;translate:-50% 0;z-index:1;font:400 clamp(14px,1.2vw,19px)/1.2 var(--fine);
+  color:#fff;background:rgba(6,17,43,.76);padding:.5em .84em;border-radius:2em;
+  box-shadow:inset 0 0 0 1px #ffffff4a;backdrop-filter:blur(12px)
+}
+.kinetic :is(.orbit-guide,.sky-readout){transition:opacity .24s}
+.sky-clock:is([data-dragging],[data-adjusted],:focus-visible) .sky-readout{opacity:1}
+.sky-clock:is([data-dragging],:focus-visible) .orbit-guide{opacity:.55}
+.exploring .sky-readout{display:none}
+@media(min-aspect-ratio:16/9){
+  .sky-clock{bottom:clamp(40%,calc(18.8% + 12vw),46%)}
+}
+@media(max-aspect-ratio:4/5){
+  .sky-clock{top:max(103px,15%);bottom:48.4%;left:10%;right:10%;--disc:48px}
+  .celestial svg{width:82%;height:82%;margin:9%}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .sky-clock{top:86px;--disc:44px}.celestial svg{width:72%;height:72%;margin:14%}
+}
+/* The invisible SVG keeps the original hit area and fallback. The luminous
+   disc and back flight are below the rain, moving ribbons and exposure. */
+.layered-sky .celestial svg{visibility:hidden}
+.sky-body{
+  position:absolute;top:0;left:0;pointer-events:none;z-index:1;width:96px;height:96px;
+  will-change:transform
+}
+.hero picture .sky-body,.hero picture .swallow{opacity:calc(var(--orbit-visible,1) * var(--clarity,1))}
+.hero picture :is(.cirrus,.caustics,.swallow){z-index:1}
+@media print{.sky-clock,.sky-body{display:none}}
+@media print{.hero picture::before{display:none}.hero picture img{filter:none}}
+.ridge-walker,.ridge-patch{position:absolute;pointer-events:none}
+.ridge-patch{filter:var(--exposure,none)}
+@media (prefers-reduced-motion:reduce),print{.ridge-walker,.ridge-patch{display:none}}
+.hero .name svg{transform-origin:50% 94%}
+.swallow{
+  position:absolute;z-index:9;top:0;left:0;width:60px;height:60px;
+  pointer-events:none;filter:drop-shadow(0 1px 1px #00102d60);will-change:transform
+}
+.nav-open .swallow{visibility:hidden}
+@media (prefers-reduced-motion:reduce),print{.swallow{display:none}}
+
+.cirrus{position:absolute;left:0;top:0;width:100%;height:51%;pointer-events:none}
+@media(prefers-reduced-motion:reduce),print{.cirrus{display:none}}

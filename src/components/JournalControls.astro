@@ -1,0 +1,13 @@
+---
+const {count} = Astro.props
+---
+<div class="journal-tools">
+   <div class="shelf-actions" role="group" aria-label="Reading list" hidden>
+     <button data-shelf="all" aria-pressed="true">All essays <sup>{count}</sup></button>
+     <button data-shelf="saved" aria-pressed="false">Saved <sup id="save-count">0</sup></button>
+   </div>
+   <div class="views mono" role="group" aria-label="Journal view" hidden>
+     <button data-display="covers" aria-pressed="true"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 2h7v14H1zm9 0h7v14h-7z"/></svg>Features</button>
+     <button data-display="list" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 2h18v2H0zm0 6h18v2H0zm0 6h18v2H0z"/></svg>Index</button>
+   </div>
+  </div>

@@ -1,0 +1,4 @@
+---
+const {essay} = Astro.props
+---
+<button type="button" data-save={essay.slug} aria-label={'Save '+essay.title} aria-pressed="false" class="save-essay mono" hidden><svg viewBox="0 0 18 22" aria-hidden="true"><path d="M2 1.5h14v18L9 15l-7 4.5z"/></svg><span>Save</span></button>

@@ -1,0 +1,32 @@
+---
+import Page from '../layouts/Page.astro'
+import {github} from '../data/site'
+---
+<Page page="open-source" title="Open source" description="Why White Light AI favours open source, local computing and the freedom to keep using the software that matters to you.">
+  <section class="commons">
+    <div><h1>Open<br/><em>source.</em></h1>
+      <p>Everyone should be able to run, understand and change the software they depend on.</p>
+      <a class="line" href="#access">What that takes ↓</a>
+    </div>
+    <figure class="opening"><img draggable="false" src="/assets/door.webp" width="1672" height="941" fetchpriority="high" alt="A blue glass door opens onto hills in sunlight."/></figure>
+  </section>
+  <section class="freedom" id="access" tabindex="-1">
+    <div class="freedom-title"><h2>What can <em>you keep?</em></h2>
+      <p>Imagine a tool you rely on stops getting updates. Could you fix a bug yourself? Ask someone else to? Keep using the version you liked?</p>
+      <p>That’s why White Light AI favours open source. A published repository is only the beginning.</p>
+    </div>
+    <dl>
+      <div><dt>The code</dt><dd>Reading the source is a start. The licence tells you what you’re free to change and share. A clear guide to running the code makes those freedoms practical.</dd></div>
+      <div><dt>Your files</dt><dd>If you leave an app after five years, can you take your work with you? Can another program open it, with the parts you care about intact?</dd></div>
+      <div><dt>The machine</dt><dd>It matters how much memory a task takes and how long you’ll wait for an answer. A useful example should tell you what ran, on which computer, and how it went.</dd></div>
+      <div><dt>The service</dt><dd>Hosting can save you the trouble of setting things up. You should be able to tell which tasks need a server and which can run on your own device before you decide whether that convenience is worth paying for.</dd></div>
+    </dl>
+  </section>
+  <section class="participate">
+    <div><h2>Where things <em>stand.</em></h2>
+      <p>White Light AI hasn’t released any projects yet. The aim is to make most of the software open source, with room for optional hosted services.</p>
+      <div class="git-links"><a class="line" href={github}>White Light AI on GitHub ↗</a><a class="line" href="/join">Join White Light ↗</a></div>
+    </div>
+    <aside><span class="mono">From the Journal</span><blockquote>“The unit of independence is a task you can finish.”</blockquote><a class="line" href="/the-offline-test">Read The offline test ↗</a></aside>
+  </section>
+</Page>

@@ -1,0 +1,52 @@
+---
+import {intake} from '../data/intake.js'
+import '../styles/intake.css'
+const {kind}=Astro.props as {kind:'join'|'ideas'}
+const joining=kind==='join'
+const noun=joining?'application':'idea'
+---
+<section class="intake">
+  <div class="intake-lead">
+    {joining ? <Fragment>
+      <h1>Join <br/>White <em>Light.</em></h1>
+      <p>Help people do more with the devices they already own.</p>
+      <p>One person is building White Light AI today. If you’d like to shape what comes next, start with something you’ve made.</p>
+    </Fragment> : <Fragment>
+      <h1>Share <br/><em>an idea.</em></h1>
+      <p>What do you wish your device could do?</p>
+      <p>If something takes ten steps and you can picture it taking one, start there. You don’t need to know how to build it.</p>
+    </Fragment>}
+    <figure><img draggable="false" src={joining?'/assets/pink.webp':'/assets/sky.webp'} alt="" fetchpriority="high"/></figure>
+    {!joining && <a class="line" href="/join">Join White Light ↗</a>}
+  </div>
+  <div class="intake-paper">
+    <form action={'/api/'+kind} method="post" data-kind={kind} autocomplete="on">
+      <h2>{joining?'Your application':'Your idea'}</h2>
+      <p class="intake-guide">{joining?'What matters here is the work you can show, the judgement behind it and who it helped. Code, design, research and writing all count.':'A few sentences are plenty. You can share your idea without giving your name or email.'}</p>
+      <div class="intake-fields">
+      {intake[kind].map((f)=>
+        <div class:list={['field', {paired:joining&&['email','name'].includes(f.key)}]}>
+          <label for={f.key}>{f.label}{!f.min&&<span> (optional)</span>}</label>
+          {f.hint&&<p class="hint" id={f.key+'-hint'}>{f.hint}</p>}
+          {f.type?
+            <input id={f.key} name={f.key} type={f.type} autocomplete={f.auto||'off'} required={!!f.min} minlength={f.min} maxlength={f.max} aria-describedby={(f.hint?f.key+'-hint ':'')+f.key+'-error'}/>:
+            <Fragment><textarea id={f.key} rows={4} name={f.key} required={!!f.min} minlength={f.min} maxlength={f.max} aria-describedby={f.key+'-hint '+f.key+'-count '+f.key+'-error'} data-lenis-prevent/>
+            <div class="field-count mono" id={f.key+'-count'}><span>{f.min} characters minimum</span><span><b>0</b> / {f.max}</span></div></Fragment>}
+          <p class="field-error" id={f.key+'-error'} hidden></p>
+        </div>)}
+      </div>
+      <div class="empty-contact" aria-hidden="true"><label>Leave this blank<input type="text" name="homepage" autocomplete="off" tabindex="-1"/></label></div>
+      <p class="intake-note">Sent privately to White Light AI for review{joining?' and possible follow-up':'. Include only what you’re comfortable sharing'}. Leave out confidential material and other people’s personal information.</p>
+      <p class="send-status" role="alert"></p>
+      <button type="submit" class="mono"><span>{joining?'Send application':'Share my idea'}</span><span aria-hidden="true">↗</span></button>
+    </form>
+    <div class="received" hidden tabindex="-1" role="status">
+      <svg aria-hidden="true"><use href="#light"/></svg>
+      <h2>{joining?'Application received.':'Idea received.'}</h2>
+      <p>Your {noun} has been saved privately for review. Thank you for taking the time to share it.</p>
+      <p class="mono">Reference <span data-receipt></span></p>
+      <a href="/" class="line">Back to White Light AI ↗</a>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/intake.js'</script>

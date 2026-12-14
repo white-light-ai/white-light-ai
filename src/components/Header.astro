@@ -1,0 +1,9 @@
+---
+import Nav from './Nav.astro'
+const {active} = Astro.props
+---
+<header>
+  <a draggable="false" class="name" href={active==='index'?'#top':'/'} aria-label="White Light AI home"><svg aria-hidden="true"><use href="#light"/></svg>White Light AI</a>
+  <button type="button" class="toggle" aria-label="Menu" aria-controls="primary" aria-expanded="false"><span aria-hidden="true">Menu</span><span aria-hidden="true">Close</span><i aria-hidden="true"></i></button>
+  <Nav active={active}/>
+</header>

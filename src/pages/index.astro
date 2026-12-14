@@ -1,0 +1,71 @@
+---
+import Page from '../layouts/Page.astro'
+import Hero from '../components/Hero.astro'
+import {essays} from '../data/site'
+const views=[
+  ['amber','A streak of orange light crosses a face in profile.'],
+  ['pink','A pink flower with petals like fine threads of light.'],
+  ['prism','One visitor walks through bands of coloured sunlight.'],
+  ['sky','A staircase of clouds rises into a blue sky.'],
+]
+---
+<Page page="index" description="White Light AI is an independent software project with a simple goal. Give everyone more ways to use the devices they already own, with open software that can run locally.">
+  <Hero slot="opening"/>
+  <section class="statement">
+    <h2>What do you wish<br/>your <span class="inset"><img draggable="false" src="/assets/hand.webp" width="1122" height="1402" fetchpriority="high" alt=""/></span> computer <em>could do?</em></h2>
+    <p>Your laptop can edit a film. Why should you have to upload a PDF to a website to take one page out of it? White Light AI starts with tasks like these and asks how much more your device could do for you.</p>
+    <a class="line" href="/about">About White Light AI ↗</a>
+  </section>
+  <section class="spectrum-story" aria-labelledby="spectrum-heading">
+    <div class="light-strip" role="group" aria-label="Explore the artwork">
+      {views.map(([src,alt],i)=>
+        <button type="button" aria-label={'Expand image '+(i+1)+'. '+alt} aria-pressed={i===2?'true':'false'}>
+          <img src={'/assets/'+src+'.webp'} alt={alt} loading="lazy" draggable="false"/>
+        </button>
+      )}
+    </div>
+    <div class="spectrum-words">
+      <h2 id="spectrum-heading">One light.<br/><em>Every colour.</em></h2>
+      <div>
+        <p>White light holds the whole visible spectrum. White Light AI has room for any kind of software that makes a device more useful to its owner.</p>
+        <p>The aim is to make most of it open source. When people can run a tool themselves, adapt it and pass it on, a solution to one person’s problem can travel a long way.</p>
+        <a class="line" href="/open-source">Why open source ↗</a>
+      </div>
+    </div>
+  </section>
+  <section class="reading" aria-labelledby="reading-heading">
+    <div class="section-heading">
+      <h2 id="reading-heading">Journal</h2>
+      <a href="/journal" class="line">All essays ↗</a>
+    </div>
+    <div class="reading-list">
+      {essays.map(entry=><a draggable="false" class="reading-entry" href={'/'+entry.slug}>
+        <img draggable="false" src={'/assets/'+entry.cover+'.webp'} alt="" loading="lazy" width="1536" height="1024"/>
+        <h3>{entry.title}</h3><span class="reading-tag mono">{entry.category}</span>
+        <span class="reading-count mono">{entry.words} words</span><span class="read-arrow" aria-hidden="true">↗</span>
+      </a>)}
+    </div>
+  </section>
+  <section class="invitation">
+    <h2>Join <em>White Light.</em></h2>
+    <div><p>Good software takes more than code. A clearer sentence, a better shortcut or a fix for an old phone can change who gets to use it.</p>
+      <a class="line" href="/join">Apply to contribute ↗</a></div>
+  </section>
+</Page>
+<script>
+  const panels = Array.from(document.querySelectorAll<HTMLButtonElement>('.light-strip button'))
+  const open = (panel:HTMLButtonElement) => {
+    for(const item of panels)item.setAttribute('aria-pressed',String(panel===item))
+  }
+  for (const [i,panel] of panels.entries()){
+    panel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open(panel)})
+    panel.addEventListener('click',()=>open(panel))
+    panel.addEventListener('keydown',e=>{
+      if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+      e.preventDefault()
+      const target=panels[(i+panels.length+(e.key==='ArrowLeft'?-1:1))%panels.length]
+      target.focus({preventScroll:true})
+      open(target)
+    })
+  }
+</script>

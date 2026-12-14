@@ -1,0 +1,50 @@
+---
+const {page, paper, ink} = Astro.props
+---
+
+<div id="wl-arrival" class="page-fold" aria-hidden="true" hidden style={{"--sheet":paper,"--print":ink}} data-page={page}><div class="fold-edge"></div><div class="fold-ink"></div><svg viewBox="0 0 54 38"><use href="#light"/></svg></div>
+<script is:inline>
+(() => {
+  const cover = document.getElementById('wl-arrival')
+  let expected, disabled = false
+  try {
+    expected = JSON.parse(sessionStorage.getItem('wl.page'))
+    sessionStorage.removeItem('wl.page')
+  } catch {}
+  try { disabled = localStorage.getItem('wl.motion') === 'off' } catch {}
+  const visitType = window.navigation?.activation?.navigationType || performance.getEntriesByType?.('navigation')?.[0]?.type
+  const returning = window.navigation?.activation?.navigationType==='traverse' ||
+    visitType === 'back_forward'
+  if(returning)cover.dataset.history='true'
+  // A traversal can restore a frozen document without running this script
+  // again. Read the activation at reveal time, once for each visit.
+  window.addEventListener('pagereveal',event=>{
+    const vt=event.viewTransition
+    if(!vt)return
+    // ready rejects when a transition is skipped or interrupted by another visit.
+    vt.ready.catch(()=>{})
+    const a=window.navigation?.activation
+    try { disabled = localStorage.getItem('wl.motion') === 'off' } catch {}
+    if(a?.navigationType!=='traverse'||disabled||
+        matchMedia('(prefers-reduced-motion: reduce)').matches){
+      vt.skipTransition()
+      return
+    }
+    document.documentElement.dataset.travel=a.from?.index>a.entry?.index?'back':'forward'
+    window.wlHistoryTransition=vt
+    vt.finished.finally(()=>{
+      if(window.wlHistoryTransition===vt){
+        delete window.wlHistoryTransition
+        delete document.documentElement.dataset.travel
+      }
+    }).catch(()=>{})
+  })
+  const arriving = expected?.key === cover.dataset.page && Date.now() - expected.time < 12000
+  if ((arriving || returning || visitType==='reload') &&
+      !disabled && Element.prototype.animate && !matchMedia('(prefers-reduced-motion: reduce), print').matches) {
+    cover.hidden = false
+    // Fail open if an external script never loads.
+    window.wlArrivalFallback = setTimeout(() => cover.remove(), 4500)
+  } else cover.remove()
+})()
+</script>

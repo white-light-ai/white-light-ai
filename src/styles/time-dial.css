@@ -1,0 +1,68 @@
+/* Quiet time indicator. Exploring the light uses the caption's space. */
+.time-dial{position:absolute;z-index:4;color:#fffef7;inset:auto var(--side) max(1rem,calc(6svh - 11px)) auto;--white:#fffef7}
+.day-orbit{width:44px;height:44px;display:grid;place-items:center}
+.day-orbit svg{width:36px;height:36px;fill:currentColor}
+.day-position{transform-origin:50% 50%}
+.orbit-pause{display:none}
+[data-mode=pause] .day-orbit:is(:hover,:focus-visible) .orbit-pause{display:block}
+[data-mode=pause] .day-orbit:is(:hover,:focus-visible) .day-horizon{display:none}
+.dial-toggle{display:grid;place-items:center;border:1px solid #fff9;border-radius:50%}
+.dial-toggle svg{width:1.2em;height:1.2em}
+.dial-toggle:hover{color:#101820;background:var(--white)}
+.kinetic .dial-toggle{transition:color .2s,background-color .24s}
+.exploring .hero-copy p{visibility:hidden}
+.time-dial :is(button,input){-webkit-tap-highlight-color:transparent}
+.kinetic .hero h1{transition:translate .36s cubic-bezier(.22,.7,.27,1)}
+@media(min-width:1001px) and (min-height:566px) and (min-aspect-ratio:4/5){
+  .hero.exploring h1{translate:0 min(0px,calc(6.2svh - 65px))}
+}
+@media(min-width:1001px) and (min-height:566px) and (max-height:810px){
+  .hero.exploring h1{translate:0 min(0px,calc(8.5svh - 65px))}
+}
+@media(max-height:390px) and (orientation:landscape){
+  .index .hero{min-height:100svh}
+  .index .hero h1{font-size:min(7vw,12svh)}
+}
+.exploring .time-dial{inset:auto 0 max(.5rem,2.3svh);margin:auto;width:min(47rem,87%)}
+.dial-line{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:clamp(.7rem,1.6vw,1.7rem)}
+.dial-toggle{width:40px;height:40px;font-size:1rem}
+.dial-toggle path{display:none}
+[data-mode=pause] .day-pause,[data-mode=play] .day-play{display:block}
+.dial-clock{font:400 clamp(1rem,1.45vw,1.4rem)/1 var(--fine);letter-spacing:-.04em}
+.dial-now{display:flex;align-items:center;gap:.6em;min-height:44px;font-size:.84rem;white-space:nowrap}
+.dial-now span{font:300 1.4rem/1 var(--reading)}
+.dial-line input{
+  --progress:0%;
+  appearance:none;display:block;margin:0;padding:0;width:100%;height:40px;min-width:0;
+  background:linear-gradient(to right,#fffef7 var(--progress),#ffffff52 var(--progress)) center/100% 2px no-repeat;
+  border:none;cursor:ew-resize;touch-action:pan-y
+}
+.dial-line input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:#fffef7;box-shadow:0 0 12px #fffc}
+.dial-line input::-moz-range-thumb{width:15px;height:15px;border:0;border-radius:50%;background:#fffef7;box-shadow:0 0 12px #fffc}
+.moments{display:flex;justify-content:center;align-items:center;gap:clamp(1rem,2.4vw,2.8rem)}
+.moments button{font-size:clamp(.76rem,.88vw,.95rem);min-height:36px;color:#efeff8}
+.moments button:active,.moments button[aria-pressed=true],.dial-now:hover{text-decoration:underline;text-underline-offset:.35em}
+@media(min-aspect-ratio:4/5) and (min-width:901px) and (max-height:810px){
+  .exploring .time-dial{bottom:.35rem}
+  .moments button{min-height:32px}
+}
+@media(max-width:1000px),(max-aspect-ratio:4/5){
+  .time-dial{inset:auto 0 max(6px,1.8svh);width:fit-content;margin:auto}
+  .hero .hero-copy {padding-bottom:max(4.55rem,9.6svh)}
+  .exploring .time-dial{width:calc(100% - var(--side)*2);max-width:42rem;bottom:max(12px,3.5svh)}
+  .dial-line{gap:.76rem}
+  .dial-toggle{width:36px;height:36px}
+  .moments{gap:0;justify-content:space-evenly;margin-top:.28rem}
+  .moments button{min-height:44px;padding-inline:.35rem}
+  .dial-now{font-size:.76rem;gap:.25em}
+  .dial-line input::-webkit-slider-thumb{width:18px;height:18px}
+  .dial-line input::-moz-range-thumb{width:18px;height:18px}
+}
+@media(max-width:365px){.dial-line{gap:.5rem}.dial-now span{display:none}}
+@media(max-height:565px) and (orientation:landscape){
+ .hero .hero-copy{padding-bottom:3.5rem}
+ .time-dial,.exploring .time-dial{bottom:3px}
+ .moments{margin-top:0}
+ .moments button{min-height:32px}
+}
+@media print{.time-dial{display:none}.exploring .hero-copy p{visibility:visible}}

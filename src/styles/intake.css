@@ -1,0 +1,54 @@
+.join,.ideas{--tone:#131328;--wash:#f4e6e9;--detail:#7b2b48;--fine-line:#22223c50}
+.ideas{--tone:#061d63;--wash:#dfeafb;--detail:#143eb7}
+.intake{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,52fr);gap:7vw;max-width:108rem;margin:0 auto;padding:clamp(3.6rem,6.75vw,8rem) var(--gutter) var(--space)}
+.intake-lead{align-self:start;position:sticky;top:3.8rem;color:var(--tone)}
+.intake-lead h1,.intake-paper h2{font:400 clamp(5rem,8.15vw,9.5rem)/.91 var(--poetry);letter-spacing:-.033em}
+.intake-lead h1 em{font-size:1em}
+/* Leave the descender of Join clear of the capital W on the second line. */
+@media(min-width:801px){.join .intake-lead h1{line-height:1.055;font-size:clamp(4rem,8.15vw,9.5rem)}}
+.intake-lead p{max-width:39ch;line-height:1.5;text-wrap:pretty}
+.intake-lead h1+p{letter-spacing:-.038em;font-size:clamp(1.35rem,1.84vw,2.2rem);line-height:1.22;margin:1.2em 0 .8em;max-width:28ch}
+.intake-lead figure{overflow:hidden;margin:2.1rem 0 1rem}
+.intake-lead img{aspect-ratio:2.25;object-fit:cover;object-position:45% 50%}
+.ideas .intake-lead img{object-position:center 45%}
+.intake-paper{background:var(--wash);color:var(--tone);padding:clamp(1.6rem,3.55vw,4rem);align-self:start}
+.intake-paper h2{font-size:clamp(2.65rem,4.5vw,5rem);line-height:1}
+.intake-guide,.received p{margin:1rem 0 2rem;line-height:1.5;text-wrap:pretty}
+.intake-fields{display:grid;grid-template-columns:1fr 1fr;gap:1.85rem 1.4rem}
+.field{grid-column:1/-1;min-width:0}
+.field.paired{grid-column:auto}
+.field label{font-weight:540;font-size:clamp(1.1rem,1.36vw,1.55rem);line-height:1.24;letter-spacing:-.034em;display:block}
+.field label span{font-size:.88rem;letter-spacing:0;font-weight:400}
+.hint,.intake-note{font-size:.94rem;line-height:1.48;letter-spacing:-.012em;color:#32364a}
+.hint{margin:.46rem 0 0}
+.field :is(input,textarea){
+  display:block;width:100%;font:400 1rem/1.5 var(--reading);background:#fff9;color:#101428;
+  border:1px solid var(--fine-line);border-radius:0;margin-top:.7rem;padding:.76rem .85rem;scroll-margin-top:10rem;
+  caret-color:var(--detail);resize:vertical;
+}
+.field textarea{min-height:8rem;max-height:65vh}
+.field :is(input,textarea):focus{border-color:var(--detail);outline:1px solid var(--detail);outline-offset:0;background:#fff}
+.field :is(input,textarea)[aria-invalid=true]{border-color:#ac193d}
+.field-count{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;margin-top:.45rem;font-size:.73rem}
+.field-count b{font-weight:400}
+.field-error,.send-status:not(:empty){font-size:.93rem;line-height:1.4;color:#921136;margin-top:.65rem}
+.intake-note{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--fine-line)}
+.intake-paper button{display:flex;align-items:center;justify-content:space-between;gap:2rem;color:white;background:var(--tone);margin-top:1.6rem;padding:.85rem 1.2rem;min-height:54px;font-size:.94rem}
+.intake-paper button span:last-child{font:400 1.35rem/1 var(--reading)}
+.intake-paper button:hover{background:var(--detail)}
+.empty-contact{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.received>svg{width:4rem;height:3rem;margin-bottom:3rem}
+.received:focus{outline:none}
+@media(max-height:810px){.intake-lead{position:static}}
+@media(max-width:1080px){.field.paired{grid-column:1/-1}}
+@media(max-width:800px){
+  .intake{display:block;padding:3.7rem 0 0}
+  .intake-lead{position:static;padding:0 var(--side) 2.3rem}
+  .intake-lead h1{font-size:clamp(3.15rem,13vw,6.25rem)}
+  .intake-lead br{display:none}
+  .intake-lead h1+p{margin:1.35rem 0 .8rem}
+  .intake-lead figure{margin:1.4rem 0 .8rem}
+  .intake-lead img{aspect-ratio:3.6}
+  .intake-paper{padding:2.5rem var(--side) 3.5rem}
+  .intake-paper button{width:100%}
+}
