@@ -1,4 +1,6 @@
 ---
+import Analytics from '@vercel/analytics/astro'
+import SpeedInsights from '@vercel/speed-insights/astro'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import Symbols from '../components/Symbols.astro'
@@ -12,6 +14,7 @@ const {page, title, description, article = false} = Astro.props
 const [paper,ink]=colours[page] || colours.index
 const active=article?'article':page
 const fullTitle = page==='index' ? 'White Light AI' : title+' · White Light AI'
+const collectMetrics = process.env.VERCEL_ENV === 'production'
 const canonical = new URL(page==='index'?'/':'/'+page,Astro.site)
 ---
 <!doctype html>
@@ -33,6 +36,8 @@ const canonical = new URL(page==='index'?'/':'/'+page,Astro.site)
     <link rel="icon" href="/assets/mark.svg" type="image/svg+xml"/>
     <link rel="preload" href="/fonts/InstrumentSerif-Regular.ttf" as="font" crossorigin/>
     <link rel="preload" href="/fonts/InstrumentSerif-Italic.ttf" as="font" crossorigin/>
+    {collectMetrics && <Analytics />}
+    {collectMetrics && <SpeedInsights />}
   </head>
   <body>
     <Symbols/>
